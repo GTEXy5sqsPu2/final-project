@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple notepad application built with HTML, CSS, and JavaScript.">
+
+    <title>Notepad</title>
+
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="./js/app.js" defer></script>
+</head>
+<body>
+    <div id="sidebar" style="display:none;">
+        <div>
+            <h2>Navigation</h2>
+            <button onclick="toggleSidebar();">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <hr>
+        <ol>
+            <li><button>Page 1</button></li>
+            <li><button>Page 2</button></li>
+            <li><button>Page 3</button></li>    
+        </li>
+    </div>
+    <nav>
+        <div>
+            <button onclick="toggleSidebar();">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+            <h1>Notepad</h1>
+        </div>
+        <div>
+            <button>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 12.75 3 3m0 0 3-3m-3 3v-7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+            </button>
+            <a href="./index.html">Home</a> 
+            <a href="./guide.html">Guide</a>
+            <a href="./contact.html">Contact</a>
+        </div>
+    </nav>
+    <main>
+        <div contenteditable="plaintext-only" id="notepad" spellcheck="true" placeholder="Start typing here...">
+            <h1>Example</h1>
+            <p>This is a simple example of a notepad application.</p>
+        </div>
+    </main>
+</body>
+</html>
