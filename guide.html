@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple notepad application built with HTML, CSS, and JavaScript.">
+
+    <title>Notepad - Guide</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/guide.css">
+    <script src="./js/app.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div>
+            <h1>Notepad</h1>
+        </div>
+        <div>
+            <a href="./index.html" class="button">Home</a> 
+            <a href="./guide.html" class="button active">Guide</a>
+            <a href="./contact.html" class="button">Contact</a>
+        </div>
+    </nav>
+    <main>
+        <div>
+            <h2>Guide</h2>
+            <p>This is a simple guide for the notepad application.</p>
+            <p>
+                To create a new note, simply start typing in the notepad area.
+                To save your notes, use the save button in the navigation bar.
+                You can also load previously saved notes using the load button.
+            </p>
+
+            <div>
+                <div class="accordion" onclick="toggleAccordion(event);">
+                    <h3>Getting Started</h3>
+                    <p>To get started, simply open the home page and start typing in the notepad area. You can format your text using the markdown language.</p>
+                </div>
+                <div class="accordion" onclick="toggleAccordion(event);">
+                    <h3>Headers</h3>
+                    <p>To create headers, use one or multiple <code>#</code> character followed by a space and your header text.</p>
+                </div>
+                <div class="accordion" onclick="toggleAccordion(event);">
+                    <h3>Links</h3>
+                    <p>To create links, use the format <code>[link text](url)</code>.</p>
+                </div>
+                <div class="accordion" onclick="toggleAccordion(event);">
+                    <h3>Images</h3>
+                    <p>To insert images, use the format <code>![alt text](image_url)</code>.</p>
+                </div>
+                <div class="accordion" onclick="toggleAccordion(event);">
+                    <h3>Lists</h3>
+                    <p>To create lists, use <code>-</code> for unordered lists or numbers and a period for ordered lists.</p>
+                </div>
+                <div class="accordion" onclick="toggleAccordion(event);">
+                    <h3>Tables</h3>
+                    <p>To create tables, use the format <code>| Column 1 | Column 2 |</code> for the header and <code>| --- | --- |</code> for the separator.</p>
+                </div>
+                <div class="accordion" onclick="toggleAccordion(event);">
+                    <h3>Code Blocks</h3>
+                    <p>To create code blocks, use triple backticks <code>```</code> before and after your code.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
