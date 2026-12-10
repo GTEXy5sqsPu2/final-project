@@ -7,26 +7,14 @@ function toggleSidebar() {
     }
 }
 
-function toggleAccordion(e) {
-    //Either toggle accordion or copy code to clipboard
-    if (e.target.tagName === 'CODE') {
-        //Copy code to clipboard
-        const type = 'text/plain';
-        const clipboardItemData = {
-            [type]: e.target.textContent,
-        };
-
-        const clipboardItem = new ClipboardItem(clipboardItemData);
-        
-        navigator.clipboard.write([clipboardItem]).then(() => {
-            console.log('Copied to clipboard');
-        }).catch((err) => {
-            //Not all browsers support the Clipboard.
-            console.error('Failed to copy: ', err);
-        });
-        return;
-    }
-
-    //Toggle accordion
-    e.target.closest('.accordion').classList.toggle('expanded');
+function parseMarkdown(event) {
+    console.log(event.target.tagName, event.target.innerText);
 }
+
+document.addEventListener('input', (event) => {
+    switch (event.inputType) {
+        case 'insertLineBreak':
+            parseMarkdown(event);
+            break;
+    }
+});
