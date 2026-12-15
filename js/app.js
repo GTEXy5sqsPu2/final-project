@@ -1,3 +1,109 @@
+const outputbox = document.querySelector('#textresult');
+const filterbox = document.querySelector('#filter');
+
+let pages = null;
+let currentpage = 0;
+
+//Load pages
+function load() {
+    pages = JSON.parse(localStorage.getItem('Notepad'));
+    if (pages == null || pages.length == 0) {
+        pages = [{text: example[0], time: new Date().getTime()}];
+        save();
+    }
+    refreshNav();
+    showPage(0);
+}
+load();
+
+//Save after each edit
+function save() {
+    localStorage.setItem('Notepad', JSON.stringify(pages, null, 2));
+}
+
+//Adds a page from an example
+function newPage() {
+    pages.push({text: example[0], time: new Date().getTime()});
+    save();
+    refreshNav();
+}
+
+//Shows a page, index to help the input box know what page to manually save.
+function showPage(index) {
+    document.querySelector('#textinput').value = pages[index].text;
+    currentpage = index;
+
+    const result = parseMarkdown((pages[index]).text);
+    outputbox.innerHTML = result;
+}
+
+//Simple highlight search
+function search() {
+    const searchelement = document.querySelector('#search');
+    
+    for (const child of outputbox.children) {
+        if (searchelement.value.length >= 3 && child.innerText.includes(searchelement.value.toLowerCase())) {
+            child.style.backgroundColor = 'var(--accent)';
+        } else {
+            child.style.backgroundColor = '';
+        }
+    }
+}
+
+//rebuilds the sidebar document navigation
+function refreshNav() {
+    const nav = document.querySelector('#navigation');
+
+    while (nav.firstChild) {
+        nav.removeChild(nav.firstChild);
+    }
+
+    //Done this way so that i keep the absolute index keys for the array
+    //just makes the delete and show simpler.
+    let filteredvalues = Object.keys(pages).filter((index) => {
+        const page = pages[index];
+        const time = (new Date(Date.now() - Number(filter.value))).getTime(); 
+        return page.time >= time;
+    })
+
+    //sort indices
+    filteredvalues = filteredvalues.sort((index) => {
+        const page = pages[index];
+        const time = new Date().getTime();
+        return time - page.time;
+    })
+
+    filteredvalues.forEach((index) => {
+        const page = pages[index].text;
+
+        nav.appendChild(cloneTemplate('#navtemplate', {
+            'button:first-child': {'onclick': () => {showPage(index);}, 'innerText': getFirstLine(page) },
+            'button:last-child': {'onclick': () => {deletePage(index);}}
+        }));
+    })
+}
+
+//destroys a page and saves to make sure it doesnt return
+function deletePage(index) {
+    pages.splice(index, 1);
+    save();
+    refreshNav();
+}
+
+//gets the first line of the markdown
+//we will use this as a title for navigational purposes.
+function getFirstLine(text) {
+    ['#', '*', '\'', '"', '`', '_', '~', '-'].forEach((value) => {
+        text = text.replace(value, '');
+    });
+
+    if (text.length == 0) return "No Title";
+    let val = text.split('\n')[0].trim();
+    if (val.length == 0) return "No Title";
+    return val;
+}
+
+//Toggle the nav sidebar.
 function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
     if (sidebar.style.display === 'none') {
@@ -7,150 +113,54 @@ function toggleSidebar() {
     }
 }
 
-const outputbox = document.querySelector('#textresult');
+//Update the markdown viewer on each input of the input box.
 document.querySelector('#textinput').addEventListener('input', (event) => {
     const result = parseMarkdown(event.target.value);
     outputbox.innerHTML = result;
+    
+    pages[currentpage].text = event.target.value;
+    pages[currentpage].time = new Date().getTime();
+    save();
 });
 
-// To Speedup this process as there is probably no need for a fully implemented parser.
-// We are only going to be doing pattern matching and replacing.
-function parseMarkdown(text) {
-    text = parseHeaders(text);
-    text = parseCode(text);
-    text = parseImage(text);
-    text = parseLinks(text);
-    text = text.replace('\n', '<br/>');
 
-    return text;
-}
+// --- Helper functions i created ---
 
-// Headers:
-// (# )<TEXT>(\n)
-// (## )<TEXT>(\n)
-// (### )<TEXT>(\n)
-// (#### )<TEXT>(\n)
-// (##### )<TEXT>(\n)
-// (###### )<TEXT>(\n)
-// <h*><TEXT></h*>
-function parseHeaders(text) {
-    const variations = ['###### ', '##### ', '#### ','### ', '## ', '# '];
-    variations.forEach((variation) => {
-        let index = -1;
-        const header = 'h' + String(variation.length - 1);
-
-        let forceskip = 0;
-        while ((index = text.indexOf(variation, forceskip)) != -1) {
-            let textend = text.indexOf('\n', index);
-            if (textend == -1) {
-                forceskip = index + 1;
-                continue;
-            }    
-
-            text = replaceSection(text, textend, textend, '</' + header + '>');
-            text = replaceSection(text, index, index + variation.length, '<' + header + '>');
+//Sets options of an object, no matter how long the path.
+//Allowing for one liner styling and data setting.
+//Example:
+//setOptions(element, { 'style.display': 'none' });
+function setOptions(element, Options) {
+    for (const [key, value] of Object.entries(Options)) {
+        let paths = key.split('.');
+        let direction = element;
+        for (let index = 0; index < paths.length - 1; index++) {
+            direction = direction[paths[index]];
         }
-    });
 
-    return text;
-}
-
-//Ordered Lists
-function parselist(text) {
-    //Start = "1. "
-    //End = "\n\n"
-
-    let index = -1;
-    let forceskip = 0;
-
-    while ((index = text.indexOf('. ', forceskip)) != -1) {
-        let textend = text.indexOf('\n\n', index);
-        if (textend == -1) {
-            forceskip = index + 1;
-            continue;
-        }    
-
-        text = replaceSection(text, textend, textend, '</' + header + '>');
-        text = replaceSection(text, index, index + variation.length, '<' + header + '>');
+        direction[paths[paths.length - 1]] = value;
     }
 
-    return text;
+    return element;
 }
 
-//Replaces a section of text while keeping everything else
-function replaceSection(text, start, end, value) {
-    return text.substring(0, start) + value + text.substring(end, text.length);
-}
+//Locates a html template
+//Obtains a copy
+//And sets the data you might want on it, no matter what child.
+function cloneTemplate(Query, Data = {}) {
+    const Template = document.querySelector(Query);
+    const Clone = Template.content.firstElementChild.cloneNode(true);
 
-// Blocks:
-// ('|`|"|**)<TEXT>('|`|"|**)
-// <tag><TEXT></tag>
-function parseCode(text) {
-    const variations = {'\'': 'code', '"': 'code', '`': 'code', '**': 'strong', '*': 'em', '~~': 's', '--': 's', '__': 'u'};
-    Object.keys(variations).forEach((varation) => {
-        let index = -1;
-
-        let forceskip = 0;
-        while ((index = text.indexOf(varation, forceskip)) != -1) {
-            let textend = text.indexOf(text[index], index + varation.length);
-            
-            if (textend == -1) {
-                forceskip = index + 1;
-                continue;
-            }    
-            
-            text = replaceSection(text, textend, textend + varation.length, '</' + variations[varation] +'>');
-            text = replaceSection(text, index, index + varation.length, '<' + variations[varation] + '>');
-        }
-    });
-
-    return text;
-}
-
-// Link:
-// ([)<RAWTEXT>(])(()<URL>())
-function parseLinks(text) {
-    let forceskip = 0;
-    let index = -1;
-    while ((index = text.indexOf('[', forceskip)) != -1) {
-        let textmiddle = text.indexOf('](');
-        let textend = text.indexOf(')');
-
-        if (textmiddle > textend || textmiddle == -1 || textend == -1) {
-            forceskip = index + 1;
-            continue;
+    for (const [key, value] of Object.entries(Data)) {
+        let Element;
+        if (key.length == 0)
+            Element = Clone;
+        else {
+            Element = Clone.querySelector(key);
         }
 
-        const value = text.substring(index + 1, textmiddle);
-        const url = text.substring(textmiddle + 2, textend);
-
-        text = replaceSection(text, index, textend + 1, '<a href="' + url + '">' + value + '</a>');
+        setOptions(Element, value);
     }
 
-
-    return text;
-}
-
-// Image:
-// (![)<RAWTEXT>(])(()<URL>())
-function parseImage(text) {
-    let forceskip = 0;
-    let index = -1;
-    while ((index = text.indexOf('![', forceskip)) != -1) {
-        let textmiddle = text.indexOf('](');
-        let textend = text.indexOf(')');
-
-        if (textmiddle > textend || textmiddle == -1 || textend == -1) {
-            forceskip = index + 1;
-            continue;
-        }
-
-        const value = text.substring(index + 2, textmiddle);
-        const url = text.substring(textmiddle + 2, textend);
-
-        text = replaceSection(text, index, textend + 1, '<img src="' + url + '" alt="' + value + '">');
-    }
-
-
-    return text;
+    return Clone;
 }

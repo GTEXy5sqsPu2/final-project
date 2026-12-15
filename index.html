@@ -9,23 +9,46 @@
 
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="stylesheet" href="./css/home.css">
+    <script src="./js/markdown.js" defer></script>
+    <script src="./js/example.js" defer></script>
     <script src="./js/app.js" defer></script>
 </head>
 <body>
     <div id="sidebar" style="display:none;">
         <div>
             <h2>Navigation</h2>
-            <button class="button" onclick="toggleSidebar();">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                </svg>
-            </button>
+            <div>
+                <button class="button" onclick="newPage();">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </button>
+                <button class="button" onclick="toggleSidebar();">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
         </div>
         <hr>
-        <ol>
-            <li><button>Page 1</button></li>
-            <li><button>Page 2</button></li>
-            <li><button>Page 3</button></li>    
+        <select name="filter" id="filter" onchange="refreshNav();">
+            <option value="60000">Last Minute</option>
+            <option value="3600000">Last Hour</option>
+            <option value="86400000">Last Day</option>
+            <option value="604800000" selected>Last Week</option>
+            <option value="2592000000">Last Month</option>
+        </select>
+        <template id="navtemplate">
+            <li>
+                <button class="button"></button>
+                <button class="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                    </svg>
+                </button>
+            </li>
+        </template>    
+        <ol id="navigation">
         </li>
     </div>
     <nav>
@@ -38,11 +61,9 @@
             <h1>Notepad</h1>
         </div>
         <div>
-            <button class="button">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 12.75 3 3m0 0 3-3m-3 3v-7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
-            </button>
+            <input type="search" name="search" id="search" placeholder="Search" oninput="search();">
+        </div>
+        <div>
             <a href="./index.html" class="button active">Home</a> 
             <a href="./guide.html" class="button">Guide</a>
             <a href="./contact.html" class="button">Contact</a>
@@ -57,5 +78,12 @@
             </p>
         </div>
     </main>
+    <footer>
+        <p>
+            <strong>Disclaimer:</strong>
+            <br>
+            This is a school project, Not official nor affiliated.
+        </p>
+    </footer>
 </body>
 </html>

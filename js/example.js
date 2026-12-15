@@ -1,0 +1,3 @@
+const example = [
+    "# Markdown Example\n\n## Text Styling\n\nThis is **bold text**. This is *italic text*. This is `inline code`. This is ~~strikethrough~~ text. And this is **_bold italic_** text.\n\n## Headers\n\nWe have levels 1 through 6:\n\n# Level 1\n## Level 2\n### Level 3\n#### Level 4\n##### Level 5\n###### Level 6\n\n## Images\n\n![Cat GIF](./assets/images/evelnrobe.jpg)\n\n## Links\n\n- [Google](https://www.google.com)\n- [Markdown Guide](https://github.com/github/git-markdown#markdown-basics)\n- Inline: Visit [Wikipedia](https://en.wikipedia.org/wiki/Markdown) for more details.\n\n## Code\n\nUse `backticks` for **inline** code snippets.\n"
+]
