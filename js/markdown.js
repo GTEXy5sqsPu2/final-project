@@ -8,6 +8,15 @@ function parseMarkdown(text) {
     text = parseImage(text);
     text = parseLinks(text);
     text = text.replace('\n', '<br/>');
+    text = parseText(text);
+
+    return text;
+}
+
+//Just puts text inside a "p" tag.
+function parseText(text) {
+    //Text<></>Text
+    
 
     return text;
 }

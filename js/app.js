@@ -86,6 +86,12 @@ function refreshNav() {
 //destroys a page and saves to make sure it doesnt return
 function deletePage(index) {
     pages.splice(index, 1);
+
+    if (pages.length == 0)
+        pages.push({text: example[0], time: new Date().getTime()});
+
+    if (currentpage == index) showPage(0);
+
     save();
     refreshNav();
 }
