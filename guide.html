@@ -30,13 +30,17 @@
                 To create a new note, simply start typing in the notepad area.
                 Your notes are automatically saved locally on your computer.
                 Not all markdown features are completed as that is simply out of scope.
-                
+                Titles in the sidebar navigation updates everytime you refresh the page, they come from the first line of text.
             </p>
 
             <div>
                 <div class="accordion" onclick="toggleAccordion(event);">
                     <h3>Getting Started</h3>
-                    <p>To get started, simply open the home page and start typing in the notepad area. You can format your text using the markdown language.</p>
+                    <p>To get started, simply open the home page and start typing in the notepad area. You can format your text using the markdown language. The left or top panel is your input, The right or bottom panel is your preview displaying your changes </p>
+                </div>
+                <div class="accordion" onclick="toggleAccordion(event);">
+                    <h3>Text styling</h3>
+                    <p>To style text simply use one of the following syntaxes. <code>--striketrough--</code> <code>__underline__</code> <code>*italic*</code> <code>**strong**</code></p>
                 </div>
                 <div class="accordion" onclick="toggleAccordion(event);">
                     <h3>Headers</h3>
@@ -50,17 +54,17 @@
                     <h3>Images</h3>
                     <p>To insert images, use the format <code>![alt text](image_url)</code>.</p>
                 </div>
-                <div class="accordion" onclick="toggleAccordion(event);">
+                <!--<div class="accordion" onclick="toggleAccordion(event);">
                     <h3>Lists</h3>
                     <p>To create lists, use <code>-</code> for unordered lists or numbers and a period for ordered lists.</p>
                 </div>
                 <div class="accordion" onclick="toggleAccordion(event);">
                     <h3>Tables</h3>
                     <p>To create tables, use the format <code>| Column 1 | Column 2 |</code> for the header and <code>| --- | --- |</code> for the separator.</p>
-                </div>
+                </div>-->
                 <div class="accordion" onclick="toggleAccordion(event);">
                     <h3>Code Blocks</h3>
-                    <p>To create code blocks, use triple backticks <code>```</code> before and after your code.</p>
+                    <p>To create code blocks, use one of these <code>"</code>|<code>'</code>|<code>`</code> before and after your code.</p>
                 </div>
             </div>
         </div>

@@ -42,7 +42,7 @@ function search() {
     const searchelement = document.querySelector('#search');
     
     for (const child of outputbox.children) {
-        if (searchelement.value.length >= 3 && child.innerText.includes(searchelement.value.toLowerCase())) {
+        if (searchelement.value.length >= 3 && child.innerText.toLowerCase().includes(searchelement.value.toLowerCase())) {
             child.style.backgroundColor = 'var(--accent)';
         } else {
             child.style.backgroundColor = '';

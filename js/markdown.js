@@ -16,9 +16,25 @@ function parseMarkdown(text) {
 //Just puts text inside a "p" tag.
 function parseText(text) {
     //Text<></>Text
+
+    for (let index = text.length - 1; index >= 0; index--) {
+        const char = text[index];
+        
+        switch (char) {
+            case '<':
+                text = replaceSection(text, index, index + 1, '</p><');
+                break;
+            case '>':
+                text = replaceSection(text, index, index + 1, '><p>');
+                break;
+        }
+    }
+
+
     
 
-    return text;
+
+    return "<p>" + text + "</p>";
 }
 
 // Headers:
